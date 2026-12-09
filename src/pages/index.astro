@@ -1,0 +1,374 @@
+---
+export const prerender = true;
+
+import { Image } from 'astro:assets';
+import '../styles/global.css';
+
+const services = [
+	{
+		number: '01',
+		title: 'Soruşturma aşaması',
+		text: 'Gözaltı, ifade, delil toplama ve koruma tedbirleri sürecinde hukuki destek.',
+	},
+	{
+		number: '02',
+		title: 'Kovuşturma',
+		text: 'İddianamenin kabulünden duruşma aşamasına kadar savunma hakkının takibi.',
+	},
+	{
+		number: '03',
+		title: 'İstinaf ve Yargıtay',
+		text: 'Kararların incelenmesi ve kanun yolu başvurularının dosya özelinde hazırlanması.',
+	},
+	{
+		number: '04',
+		title: 'Bilişim suçları',
+		text: 'Dijital deliller ve bilişim sistemleriyle ilgili ceza soruşturmalarında hukuki destek.',
+	},
+	{
+		number: '05',
+		title: 'Mağdur vekilliği',
+		text: 'Kadına yönelik şiddet dosyalarında başvuru, koruma tedbirleri ve yargılama sürecinin takibi.',
+	},
+	{
+		number: '06',
+		title: 'Çocuk adalet sistemi',
+		text: 'Çocukların üstün yararı ve özel güvenceleri gözetilerek yürütülen ceza süreçlerinde destek.',
+	},
+];
+
+const articles = [
+	{
+		category: 'Ceza yargılaması',
+		date: 'Hukuki notlar',
+		title: 'İfade vermeden önce bilinmesi gereken temel haklar',
+		read: '5 dk okuma',
+	},
+	{
+		category: 'Koruma tedbirleri',
+		date: 'Hukuki notlar',
+		title: 'Tutuklama ve adli kontrol kararlarına itiraz süreci',
+		read: '6 dk okuma',
+	},
+	{
+		category: 'Savunma hakkı',
+		date: 'Hukuki notlar',
+		title: 'Ceza dosyasında deliller nasıl değerlendirilir?',
+		read: '4 dk okuma',
+	},
+];
+
+const whatsappUrl = 'https://wa.me/?text=Merhaba%2C%20ceza%20hukuku%20konusunda%20ileti%C5%9Fime%20ge%C3%A7mek%20istiyorum.';
+---
+
+<html lang="tr">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<meta name="generator" content={Astro.generator} />
+		<meta name="theme-color" content="#5a1e2b" />
+		<meta name="description" content="Av. Suzan Öztürk. Ceza hukuku süreçlerinde dikkatli dosya takibi, açık iletişim ve özenli hukuki destek." />
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous" />
+		<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap&subset=latin-ext" rel="stylesheet" />
+		<title>Av. Suzan Öztürk | Ceza Hukuku</title>
+	</head>
+	<body>
+		<header class="site-header">
+			<div class="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 lg:px-10">
+				<a class="brand" href="#baslangic" aria-label="Avukat Suzan Öztürk ana sayfa">
+					<span class="brand-mark">S<span>Ö</span></span>
+					<span class="brand-name">Av. Suzan Öztürk<small>Ceza Hukuku</small></span>
+				</a>
+				<button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav" aria-label="Menüyü aç">
+					<span></span><span></span>
+				</button>
+				<nav id="main-nav" class="main-nav" aria-label="Ana menü">
+					<a href="#hakkimda">Hakkımda</a>
+					<a href="#calisma-alanlari">Çalışma alanları</a>
+					<a href="#makaleler">Makaleler</a>
+					<a href="#sss">Sık sorulanlar</a>
+					<a class="nav-contact" href="#iletisim">İletişim <span aria-hidden="true">↗</span></a>
+				</nav>
+			</div>
+		</header>
+
+		<main>
+			<section id="baslangic" class="hero-section">
+				<Image class="hero-background-image" src="https://images.pexels.com/photos/7567551/pexels-photo-7567551.jpeg?auto=compress&cs=tinysrgb&w=2200" alt="" width={2200} height={1467} format="webp" loading="eager" fetchpriority="high" />
+				<div class="hero-shell mx-auto grid max-w-7xl items-center px-5 lg:px-10">
+					<div class="hero-copy">
+						<p class="eyebrow"><span></span> 01 — Giriş</p>
+						<h1 class="hero-name text-balance text-5xl md:text-7xl">Suzan Öztürk</h1>
+						<p class="hero-role">Ceza Avukatı</p>
+						<p class="hero-lead hero-principle">Savunma bir <em>haktır.</em></p>
+						<p class="hero-subline">Ceza yargılamasının her aşamasında, hakkınızı bilerek savunun.</p>
+						<div class="hero-actions">
+							<a class="button button-light" href="#iletisim">Hemen Ulaşın <span aria-hidden="true">↗</span></a>
+							<a class="button button-outline" href="#makaleler">Makaleler <span aria-hidden="true">↓</span></a>
+						</div>
+						<div class="hero-note"><span class="note-rule"></span><p>Her dosyanın kendine özgü bir hikâyesi ve dikkatle izlenmesi gereken bir yolu vardır.</p></div>
+					</div>
+				</div>
+				<div class="hero-footer mx-auto flex max-w-7xl items-center justify-between px-5 lg:px-10">
+					<span>Özenli hukuki destek</span><a href="#hakkimda">Aşağı kaydır <span aria-hidden="true">↓</span></a><span>01 — 09</span>
+				</div>
+			</section>
+
+			<section class="urgent-section section-pad">
+				<div class="mx-auto grid max-w-7xl gap-9 px-5 lg:grid-cols-[.72fr_1.28fr] lg:gap-20 lg:px-10">
+					<div class="urgent-heading">
+						<p class="eyebrow eyebrow-dark"><span></span> 02 — Gözaltında ilk adımlar</p>
+						<h2 class="section-title">Gözaltına<br /><em>alındıysanız.</em></h2>
+						<p>Bu bilgiler genel niteliktedir. Somut durumunuz için gecikmeden bir avukata danışın.</p>
+						<div class="urgent-contact"><span>Acil iletişim</span><strong>Telefon numarası eklenecek</strong></div>
+					</div>
+					<div class="urgent-list">
+						<div><span>01</span><p>Sakin kalmaya çalışın ve hangi birimde bulunduğunuzu öğrenin.</p></div>
+						<div><span>02</span><p>Avukatla görüşmek istediğinizi açıkça belirtin; müdafi yardımından yararlanma hakkınızı kullanın.</p></div>
+						<div><span>03</span><p>İfade veya tutanakları dikkatle okuyun; anlamadığınız ya da katılmadığınız hususları söyleyin.</p></div>
+						<div><span>04</span><p>Yakınınıza haber verilmesini isteyin ve işlemin gerekçesi hakkında bilgi talep edin.</p></div>
+					</div>
+				</div>
+			</section>
+
+			<section id="masumiyet" class="presumption-section">
+				<Image class="themis-image" src="https://images.pexels.com/photos/8112201/pexels-photo-8112201.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="" width={1200} height={801} format="webp" loading="lazy" />
+				<div class="presumption-inner mx-auto max-w-7xl px-5 lg:px-10">
+					<p class="eyebrow"><span></span> 03 — Masumiyet karinesi · Anayasa m.38</p>
+					<blockquote aria-label="Suçluluğu hükmen sabit oluncaya kadar kimse suçlu sayılamaz.">
+						<span class="presumption-line">Suçluluğu hükmen sabit oluncaya</span>
+						<span class="presumption-line">kadar kimse suçlu sayılamaz.</span>
+					</blockquote>
+					<p class="presumption-source">Türkiye Cumhuriyeti Anayasası · Madde 38</p>
+					<a class="themis-credit" href="https://www.pexels.com/photo/themis-sculpture-with-libra-8112201/" target="_blank" rel="noreferrer">Görsel: Pavel Danilyuk · Pexels</a>
+				</div>
+			</section>
+
+			<section id="calisma-alanlari" class="services-section section-pad">
+				<Image class="services-watermark" src="https://images.pexels.com/photos/8850747/pexels-photo-8850747.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="" width={1200} height={1800} format="webp" loading="lazy" />
+				<div class="services-content mx-auto max-w-7xl px-5 lg:px-10">
+					<div class="section-heading-row">
+						<div>
+							<p class="eyebrow eyebrow-dark"><span></span> 04 — Çalışma alanlarım</p>
+							<h2 class="section-title">Hukuki desteğin<br /><em>her aşaması.</em></h2>
+						</div>
+						<p class="section-aside">Ceza yargılamasının farklı aşamalarında, dosyanın ihtiyaçlarına göre hukuki destek sunuyorum.</p>
+					</div>
+					<div class="service-grid">
+						{services.map((service) => (
+							<article class="service-item">
+								<span class="service-number">{service.number} —</span>
+								<div class="service-line-copy"><h3>{service.title}</h3><p>{service.text}</p></div>
+								<span class="service-arrow" aria-hidden="true">↗</span>
+							</article>
+						))}
+					</div>
+				</div>
+			</section>
+
+			<section id="hakkimda" class="intro-section section-pad">
+				<div class="about-layout mx-auto max-w-7xl px-5 lg:px-10">
+					<div class="about-portrait-wrap">
+						<Image class="about-portrait" src="https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=900&q=85" alt="Av. Suzan Öztürk için geçici portre görseli; gerçek portre ile değiştirilmelidir" width={900} height={1125} format="webp" loading="lazy" />
+						<p class="portrait-caption"><span>Av. Suzan Öztürk</span><span>Portre görseli · geçici</span></p>
+					</div>
+					<div class="about-copy">
+						<p class="eyebrow eyebrow-dark"><span></span> 05 — Hakkımda</p>
+						<h2 class="section-title">Savunma<br /><em>hakkına bağlı.</em></h2>
+						<div class="intro-copy">
+						<p class="intro-main">Ben Avukat Suzan Öztürk. Ceza yargılamasında dikkatli dosya incelemesini, açık iletişimi ve her kişinin koşullarını gözeten bir çalışma biçimini önemsiyorum.</p>
+						<p>Hukuki sürecin anlaşılır olması ve hakların zamanında kullanılabilmesi için dosyayı başından sonuna kadar özenle takip ediyorum.</p>
+						<div class="bio-facts">
+							<div><span>Eğitim</span><strong>Bilgi eklenecek</strong></div>
+							<div><span>Baro ve sicil</span><strong>Bilgi eklenecek</strong></div>
+							<div><span>Katıldığı eğitimler</span><strong>Bilgi eklenecek</strong></div>
+						</div>
+						</div>
+					</div>
+				</div>
+			</section>
+
+			<section id="surec" class="process-section section-pad">
+				<div class="mx-auto grid max-w-7xl gap-12 px-5 lg:grid-cols-[.82fr_1.18fr] lg:gap-24 lg:px-10">
+					<div class="process-intro">
+						<p class="eyebrow"><span></span> 06 — Ceza yargılaması süreci</p>
+						<h2 class="section-title title-light">Aşamaları<br /><em>bilin.</em></h2>
+						<p>Her dosyanın seyri farklıdır. Aşağıdaki sıra genel bir çerçevedir; somut süreç dosyanın niteliğine göre değişebilir.</p>
+						<a class="button button-outline" href="#iletisim">Soru sorun <span aria-hidden="true">↗</span></a>
+					</div>
+					<div class="process-list">
+						<span class="process-progress" aria-hidden="true"></span>
+						<div class="process-step"><span>01</span><div><h3>Gözaltı</h3><p>Yakalama ve gözaltı işlemlerinde haklar ile süreler gündeme gelir.</p></div></div>
+						<div class="process-step"><span>02</span><div><h3>İfade</h3><p>Şüpheli beyanı alınır; müdafi yardımından yararlanma hakkı vardır.</p></div></div>
+						<div class="process-step"><span>03</span><div><h3>İddianame</h3><p>Soruşturma sonunda kamu davası açılması değerlendirilir.</p></div></div>
+						<div class="process-step"><span>04</span><div><h3>Duruşma</h3><p>Deliller ve beyanlar mahkeme önünde ele alınır.</p></div></div>
+						<div class="process-step"><span>05</span><div><h3>Karar</h3><p>Mahkeme yargılama sonunda hüküm kurar.</p></div></div>
+						<div class="process-step"><span>06</span><div><h3>Kanun yolu</h3><p>Koşullarına göre istinaf veya temyiz başvurusu gündeme gelebilir.</p></div></div>
+					</div>
+				</div>
+			</section>
+
+			<section id="makaleler" class="articles-section section-pad">
+				<div class="mx-auto max-w-7xl px-5 lg:px-10">
+					<div class="section-heading-row article-heading">
+						<div>
+							<p class="eyebrow eyebrow-dark"><span></span> 07 — Makaleler</p>
+							<h2 class="section-title">Bilgi, sürece<br /><em>ışık tutar.</em></h2>
+						</div>
+						<p class="section-aside">Ceza hukuku ve savunma hakkına ilişkin açıklayıcı yazılar.</p>
+					</div>
+					<div class="article-grid">
+						{articles.map((article, index) => (
+							<article class="article-item">
+								<div class={`article-art article-art-${index + 1}`} aria-hidden="true"><span>{String(index + 1).padStart(2, '0')}</span><i></i></div>
+								<div class="article-meta"><span>{article.category}</span><span>{article.read}</span></div>
+								<h3>{article.title}</h3>
+							</article>
+						))}
+					</div>
+				</div>
+			</section>
+
+			<section id="sss" class="faq-section section-pad">
+				<div class="mx-auto grid max-w-7xl gap-10 px-5 lg:grid-cols-[.75fr_1.25fr] lg:gap-24 lg:px-10">
+					<div>
+						<p class="eyebrow eyebrow-dark"><span></span> 08 — Sık sorulanlar</p>
+						<h2 class="section-title">Aklınızdaki<br /><em>sorular.</em></h2>
+						<p class="faq-intro">Ceza hukuku sürecine dair sık karşılaştığım sorulara kısa yanıtlar.</p>
+					</div>
+					<div class="faq-list">
+						<details><summary>İfade vermeden önce avukatla görüşebilir miyim?<span aria-hidden="true">+</span></summary><p>Ceza muhakemesinde ifade öncesinde müdafi yardımından yararlanma hakkınız vardır. Somut durumunuzdaki usul ve süreler hakkında dosyanıza özel hukuki değerlendirme alın.</p></details>
+						<details><summary>İlk görüşmede neleri paylaşmalıyım?<span aria-hidden="true">+</span></summary><p>Sürecin hangi aşamada olduğunu ve elinizdeki ilgili belgeleri paylaşmanız ilk değerlendirmeyi kolaylaştırır. Bilgilerinizi yalnızca hukuki destek amacıyla ve gizlilik çerçevesinde ele alırım.</p></details>
+						<details><summary>Dosyamın gelişmeleri hakkında bilgilendirilir miyim?<span aria-hidden="true">+</span></summary><p>Dosyanızdaki önemli gelişmeleri ve yaklaşan usul adımlarını sizinle paylaşırım. İletişim sıklığı, dosyanın niteliğine ve sürecin takvimine göre belirlenir.</p></details>
+						<details><summary>Her dosyada süreç aynı şekilde mi ilerler?<span aria-hidden="true">+</span></summary><p>Hayır. Süreç; isnadın niteliğine, delillere, usul aşamasına ve dosyanın diğer özelliklerine göre farklılık gösterebilir. Genel bilgiler, somut dosyanın hukuki değerlendirmesinin yerini tutmaz.</p></details>
+					</div>
+				</div>
+			</section>
+
+			<section id="iletisim" class="contact-section">
+				<div class="mx-auto max-w-7xl px-5 py-14 lg:px-10 lg:py-20">
+					<div class="contact-heading">
+						<div>
+							<p class="eyebrow"><span></span> 09 — İletişim</p>
+							<h2>Bir sonraki adımı<br /><em>birlikte konuşalım.</em></h2>
+						</div>
+						<a class="button button-light contact-button" href={whatsappUrl} target="_blank" rel="noreferrer">WhatsApp ile yazın <span aria-hidden="true">↗</span></a>
+					</div>
+					<div class="contact-grid">
+						<div class="contact-form-wrap">
+							<p class="contact-intro">Durumunuzu kısaca paylaşın. Form, alıcı e-posta adresi eklendiğinde etkinleştirilecektir.</p>
+							<form class="contact-form">
+								<label>Adınız<input type="text" name="name" autocomplete="name" placeholder="Ad soyad" /></label>
+								<label>E-posta adresiniz<input type="email" name="email" autocomplete="email" placeholder="ornek@eposta.com" /></label>
+								<label>Mesajınız<textarea name="message" rows="4" placeholder="Kısaca nasıl yardımcı olabileceğimi yazın"></textarea></label>
+								<label class="consent-row"><input type="checkbox" name="privacy-consent" disabled /><span>KVKK Aydınlatma Metni'ni okudum.</span></label>
+								<button class="button form-submit" type="button" disabled>Form gönderimi yakında <span aria-hidden="true">↗</span></button>
+							</form>
+							<details class="privacy-notice"><summary>KVKK Aydınlatma Metni</summary><p>Bu iletişim alanı henüz gönderim yapmamaktadır. Etkinleştirildiğinde ad, e-posta ve mesaj bilgileriniz yalnızca talebinize yanıt vermek amacıyla işlenecek; veri sorumlusu, işleme şartı, saklama süresi, aktarım bilgileri ve KVKK kapsamındaki başvuru kanalı gerçek iletişim bilgileriyle bu metinde açıklanacaktır. Formu etkinleştirmeden önce aydınlatma metni tamamlanmalıdır.</p></details>
+						</div>
+						<div class="map-panel">
+							<div class="map-heading"><div><span>Konum</span><strong>Gaziantep</strong></div><a href="https://maps.google.com/?q=Gaziantep" target="_blank" rel="noreferrer">Haritada aç <span aria-hidden="true">↗</span></a></div>
+							<iframe title="Gaziantep haritası" src="https://maps.google.com/maps?q=Gaziantep&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+							<p class="map-note">Harita şehir merkezini gösterir. Ofis adresi ve telefon numarası eklendiğinde bu alan güncellenecektir.</p>
+						</div>
+					</div>
+				</div>
+			</section>
+		</main>
+
+		<footer class="site-footer">
+			<div class="mx-auto flex max-w-7xl flex-col gap-5 px-5 py-6 sm:flex-row sm:items-center sm:justify-between lg:px-10">
+				<a class="footer-brand" href="#baslangic">Av. Suzan Öztürk <span>· Ceza Hukuku</span></a>
+				<p>Bu sayfadaki bilgiler genel niteliktedir; hukuki görüş veya danışmanlık yerine geçmez.</p>
+				<a class="back-top" href="#baslangic">Başa dön <span aria-hidden="true">↑</span></a>
+			</div>
+		</footer>
+
+		<a class="whatsapp-float" href={whatsappUrl} target="_blank" rel="noreferrer" aria-label="WhatsApp üzerinden iletişime geçin" title="WhatsApp ile iletişim">
+			<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.48 0 .13 5.35.13 11.94c0 2.1.55 4.15 1.6 5.96L.03 24l6.26-1.64a11.9 11.9 0 0 0 5.76 1.47h.01c6.58 0 11.93-5.35 11.94-11.94a11.86 11.86 0 0 0-3.48-8.41ZM12.06 21.8h-.01a9.9 9.9 0 0 1-5.04-1.38l-.36-.21-3.72.98.99-3.63-.23-.37a9.9 9.9 0 0 1-1.52-5.25c0-5.47 4.45-9.92 9.9-9.92a9.85 9.85 0 0 1 7.01 2.91 9.85 9.85 0 0 1 2.9 7.02c0 5.47-4.45 9.92-9.92 9.92Zm5.44-7.43c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.95 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.67-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.2-.24-.57-.48-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.87 1.22 3.07c.15.2 2.1 3.21 5.1 4.5.71.31 1.27.49 1.7.63.72.23 1.37.2 1.88.12.57-.08 1.76-.72 2.01-1.42.25-.7.25-1.29.17-1.42-.07-.12-.27-.2-.57-.35Z" /></svg>
+		</a>
+		<script>
+			import { gsap } from 'gsap';
+			import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+			const menuToggle = document.querySelector('.menu-toggle');
+			const mainNav = document.querySelector('#main-nav');
+
+			menuToggle?.addEventListener('click', () => {
+				const isOpen = menuToggle.getAttribute('aria-expanded') === 'true';
+				menuToggle.setAttribute('aria-expanded', String(!isOpen));
+				menuToggle.setAttribute('aria-label', isOpen ? 'Menüyü aç' : 'Menüyü kapat');
+				mainNav?.classList.toggle('is-open', !isOpen);
+			});
+
+			mainNav?.querySelectorAll('a').forEach((link) => {
+				link.addEventListener('click', () => {
+					menuToggle?.setAttribute('aria-expanded', 'false');
+					menuToggle?.setAttribute('aria-label', 'Menüyü aç');
+					mainNav.classList.remove('is-open');
+				});
+			});
+
+			const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+			if (prefersReducedMotion) {
+				document.documentElement.classList.add('reduced-motion');
+			} else {
+				gsap.registerPlugin(ScrollTrigger);
+				const isMobile = window.matchMedia('(max-width: 767px)').matches;
+
+				gsap.timeline({ defaults: { duration: 0.7, ease: 'power2.out' } })
+					.from('.hero-name', { y: 34, opacity: 0 })
+					.from('.hero-principle', { y: 20, opacity: 0 }, '-=0.55')
+					.from('.hero-actions', { y: 14, opacity: 0 }, '-=0.52')
+					.from('.hero-background-image', { scale: 1.035, opacity: 0, duration: 0.7 }, '-=0.6');
+
+				const presumptionLines = gsap.utils.toArray('.presumption-line');
+				if (isMobile) {
+					gsap.fromTo(presumptionLines, { opacity: 0.2 }, {
+						opacity: 1,
+						duration: 0.7,
+						stagger: 0.12,
+						ease: 'power2.out',
+						scrollTrigger: { trigger: '#masumiyet', start: 'top 78%', once: true },
+					});
+					gsap.set('.process-progress', { scaleY: 1 });
+				} else {
+					gsap.fromTo(presumptionLines, { opacity: 0.2 }, {
+						opacity: 1,
+						stagger: 0.2,
+						ease: 'none',
+						scrollTrigger: { trigger: '#masumiyet', start: 'top 70%', end: 'bottom 35%', scrub: 0.8, once: true },
+					});
+
+					gsap.fromTo('.process-progress', { scaleY: 0 }, {
+						scaleY: 1,
+						ease: 'none',
+						scrollTrigger: { trigger: '.process-list', start: 'top 62%', end: 'bottom 55%', scrub: 0.8, once: true },
+					});
+				}
+
+				gsap.utils.toArray('.process-step').forEach((step) => {
+					gsap.fromTo(step, { opacity: 0.25, x: 12 }, {
+						opacity: 1,
+						x: 0,
+						duration: 0.7,
+						ease: 'power2.out',
+						scrollTrigger: { trigger: step, start: 'top 78%', once: true },
+					});
+				});
+
+				gsap.utils.toArray('.service-item, .article-item').forEach((item) => {
+					gsap.from(item, {
+						y: 18,
+						opacity: 0,
+						duration: 0.7,
+						ease: 'power2.out',
+						scrollTrigger: { trigger: item, start: 'top 88%', once: true },
+					});
+				});
+			}
+		</script>
+	</body>
+</html>
