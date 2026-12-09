@@ -1,0 +1,26 @@
+---
+import ArticleCard from '../../components/ArticleCard.astro';
+import BlogLayout from '../../layouts/BlogLayout.astro';
+import { getPosts, getProfile, getSiteSettings } from '../../sanity/queries';
+
+const [posts, profile, settings] = await Promise.all([getPosts(), getProfile(), getSiteSettings()]);
+---
+
+<BlogLayout title={`Makaleler | ${profile.adSoyad}`} description="Ceza hukuku ve savunma hakkı hakkında yayımlanmış makaleler." profile={profile} settings={settings}>
+	<section class="articles-section section-pad blog-listing">
+		<div class="mx-auto max-w-7xl px-5 lg:px-10">
+			<div class="section-heading-row article-heading">
+				<div>
+					<p class="eyebrow eyebrow-dark"><span></span> Makaleler</p>
+					<h1 class="section-title">Hukuki bilgi,<br /><em>herkes için.</em></h1>
+				</div>
+				<p class="section-aside">Ceza hukuku ve savunma hakkına ilişkin açıklayıcı yazılar.</p>
+			</div>
+			<div class="article-grid">
+				{posts.length
+					? posts.map((post, index) => <ArticleCard post={post} index={index} />)
+					: <p class="articles-empty">Henüz yayımlanmış makale bulunmuyor.</p>}
+			</div>
+		</div>
+	</section>
+</BlogLayout>

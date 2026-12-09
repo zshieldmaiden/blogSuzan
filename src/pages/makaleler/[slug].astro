@@ -1,0 +1,45 @@
+---
+export const prerender = true;
+
+import PortableTextContent from '../../components/PortableTextContent.astro';
+import BlogLayout from '../../layouts/BlogLayout.astro';
+import { getPostsWithContent, getProfile, getSiteSettings } from '../../sanity/queries';
+import { sanityImageUrl } from '../../sanity/images';
+import type { Post } from '../../sanity/types';
+
+export async function getStaticPaths() {
+	const posts = await getPostsWithContent();
+	return posts.map((post) => ({
+		params: { slug: post.slug.current },
+		props: { post },
+	}));
+}
+
+interface Props {
+	post: Post;
+}
+
+const { post } = Astro.props;
+const [profile, settings] = await Promise.all([getProfile(), getSiteSettings()]);
+const coverUrl = sanityImageUrl(post.kapakGorseli, 1400, 800);
+const parsedDate = new Date(post.yayinTarihi);
+const postDate = Number.isNaN(parsedDate.getTime())
+	? 'Tarih bilgisi yok'
+	: new Intl.DateTimeFormat('tr-TR', { dateStyle: 'long' }).format(parsedDate);
+---
+
+<BlogLayout title={`${post.baslik} | ${profile.adSoyad}`} description={post.ozet || post.baslik} profile={profile} settings={settings}>
+	<article class="post-page">
+		<header class="post-header">
+			<a class="post-back-link" href="/makaleler/">← Tüm makaleler</a>
+			<p class="eyebrow eyebrow-dark"><span></span> {post.kategori}</p>
+			<h1 class="section-title">{post.baslik}</h1>
+			<time datetime={post.yayinTarihi}>{postDate}</time>
+			{post.ozet && <p class="post-summary">{post.ozet}</p>}
+		</header>
+		{coverUrl && <img class="post-cover" src={coverUrl} alt={post.kapakGorseli?.alt ?? ''} fetchpriority="high" />}
+		<div class="post-content portable-text-content">
+			<PortableTextContent value={post.icerik ?? []} />
+		</div>
+	</article>
+</BlogLayout>

@@ -1,37 +1,52 @@
 import { defineConfig } from 'sanity';
 import { structureTool } from 'sanity/structure';
-import { schemaTypes } from './src/sanity/schemaTypes';
+import { trTRLocale } from '@sanity/locale-tr-tr';
+import { schemaTypes } from './src/sanity/schemaTypes/index';
 
-const projectId = import.meta.env.PUBLIC_SANITY_PROJECT_ID || 'a1b2c3d4';
+const configuredProjectId = import.meta.env.PUBLIC_SANITY_PROJECT_ID?.trim() ?? '';
+const projectId = /^[a-z0-9]{8}$/.test(configuredProjectId) ? configuredProjectId : 'a1b2c3d4';
 const dataset = import.meta.env.PUBLIC_SANITY_DATASET || 'production';
 
 export default defineConfig({
 	name: 'suzan-ozturk-hukuk',
-	title: 'Av. Suzan Öztürk',
+	title: 'Suzan Öztürk – Yönetim Paneli',
 	projectId,
 	dataset,
 	plugins: [
+		trTRLocale(),
 		structureTool({
 			structure: (S) =>
 				S.list()
 					.title('İçerik')
 					.items([
 						S.listItem()
-							.title('Profil')
+							.title('İletişim Bilgileri')
+							.id('siteSettings')
+							.child(
+								S.document()
+									.schemaType('siteSettings')
+									.documentId('siteSettings')
+									.title('İletişim Bilgileri'),
+							),
+						S.listItem()
+							.title('Profilim')
 							.id('profile')
 							.child(
 								S.document()
 									.schemaType('profile')
 									.documentId('profile')
-									.title('Profil'),
+									.title('Profilim'),
 							),
-						S.divider(),
-						S.documentTypeListItem('practiceArea').title('Çalışma alanları'),
 						S.documentTypeListItem('post').title('Makaleler'),
-						S.documentTypeListItem('faq').title('Sık sorulanlar'),
 					]),
 		}),
 	],
+	document: {
+		actions: (previous, context) =>
+			context.schemaType === 'siteSettings' || context.schemaType === 'profile'
+				? previous.filter((action) => action.action !== 'delete' && action.action !== 'duplicate')
+				: previous,
+	},
 	schema: {
 		types: schemaTypes,
 	},

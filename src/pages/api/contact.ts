@@ -40,7 +40,7 @@ export const POST: APIRoute = async ({ request }) => {
 	const consentValue = form.get('privacy-consent');
 	const turnstileValue = form.get('cf-turnstile-response');
 
-	if (![nameValue, phoneValue, messageValue].every(isString)) {
+	if (!isString(nameValue) || !isString(phoneValue) || !isString(messageValue)) {
 		return json({ error: 'Ad, telefon ve mesaj alanları zorunludur.' }, 400);
 	}
 

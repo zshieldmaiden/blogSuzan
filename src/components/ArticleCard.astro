@@ -1,0 +1,29 @@
+---
+import { sanityImageUrl } from '../sanity/images';
+import type { PostPreview } from '../sanity/types';
+
+interface Props {
+	post: PostPreview;
+	index: number;
+}
+
+const { post, index } = Astro.props;
+const coverUrl = sanityImageUrl(post.kapakGorseli, 900, 540);
+const parsedDate = new Date(post.yayinTarihi);
+const postDate = Number.isNaN(parsedDate.getTime())
+	? 'Tarih eklenecek'
+	: new Intl.DateTimeFormat('tr-TR', { dateStyle: 'medium' }).format(parsedDate);
+---
+
+<article class="article-item">
+	<a href={`/makaleler/${encodeURIComponent(post.slug.current)}/`}>
+		<div class={`article-art article-art-${(index % 3) + 1}`}>
+			{coverUrl
+				? <img class="article-cover" src={coverUrl} alt={post.kapakGorseli?.alt ?? ''} loading="lazy" />
+				: <><span>{String(index + 1).padStart(2, '0')}</span><i></i></>}
+		</div>
+		<div class="article-meta"><span>{post.kategori}</span><time datetime={post.yayinTarihi}>{postDate}</time></div>
+		<h3>{post.baslik}</h3>
+		{post.ozet && <p class="article-excerpt">{post.ozet}</p>}
+	</a>
+</article>

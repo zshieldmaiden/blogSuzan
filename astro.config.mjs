@@ -7,6 +7,8 @@ import vercel from '@astrojs/vercel';
 import { loadEnv } from 'vite';
 
 const env = loadEnv(process.env.NODE_ENV ?? 'development', '.', '');
+const configuredProjectId = env.PUBLIC_SANITY_PROJECT_ID?.trim() ?? '';
+const projectId = /^[a-z0-9]{8}$/.test(configuredProjectId) ? configuredProjectId : 'a1b2c3d4';
 
 export default defineConfig({
 	image: {
@@ -16,11 +18,11 @@ export default defineConfig({
 			{ protocol: 'https', hostname: 'upload.wikimedia.org' },
 		],
 	},
-	output: 'server',
+	output: 'static',
 	adapter: vercel(),
 	integrations: [
 		sanity({
-			projectId: env.PUBLIC_SANITY_PROJECT_ID || 'a1b2c3d4',
+			projectId,
 			dataset: env.PUBLIC_SANITY_DATASET || 'production',
 			apiVersion: '2026-03-01',
 			useCdn: false,

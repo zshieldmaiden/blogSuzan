@@ -1,0 +1,19 @@
+---
+import { sanityImageUrl } from '../sanity/images';
+import type { PortableTextBlock, SanityImage } from '../sanity/types';
+
+interface Props {
+	node: PortableTextBlock & SanityImage;
+	isInline?: boolean;
+	index?: number;
+}
+
+const { node } = Astro.props;
+const imageUrl = sanityImageUrl(node, 1200);
+---
+
+{imageUrl && (
+	<figure class="portable-text-image">
+		<img src={imageUrl} alt={node.alt ?? ''} loading="lazy" />
+	</figure>
+)}
